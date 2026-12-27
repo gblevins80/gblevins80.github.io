@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Children's Hospital walking map</title>
+<meta name="claude:search" content="Unofficial indoor walking map of Arkansas Children's Hospital in Little Rock, covering five floors, the new lobby, the skywalk and Champions Pavilion. Pick one of five exercise routes, including stair loops, to see it drawn in violet on yellow floor plans with turn-by-turn directions, then add up laps in a step planner. Also: mall-walking map, hospital step counter, stair workout routes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f2e);--ink:light-dark(#2a1650,#f6f0ff);--sun:light-dark(#ffc22e,#ffc22e);--slab:light-dark(#ffe08a,#5b4512);--hall:light-dark(#fff,#1a0f2e);--go:light-dark(#6a1fd0,#c9a0ff);--on:light-dark(#fff,#1a0f2e);--soft:light-dark(#f4edff,#2b1c48);--shut:light-dark(#8d8398,#8a7f9c);--leaf:light-dark(#8fc56a,#4f8a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,Verdana,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+.sun{background:var(--sun);color:#2a1650}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:20px;margin:0 0 4px}p{margin:0 0 12px;max-width:68ch}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}.sun :focus-visible{outline-color:#2a1650}
+#pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#pick button{border:2px solid #2a1650;background:none;border-radius:8px;padding:6px 14px;font-weight:600}
+#pick [aria-pressed=true]{background:#2a1650;color:#fff}
+#stats{display:flex;flex-wrap:wrap;gap:6px 34px;margin:0 0 18px}#stats b{font-size:32px;line-height:1.1;display:block}
+#maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px;align-items:start}
+#maps.one{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+figure{margin:0}figcaption{font-weight:800;font-size:20px;margin-bottom:4px}svg{display:block;width:100%;height:auto}
+svg text{font:600 27px Overpass,Verdana,sans-serif;fill:var(--ink)}
+ol{padding-left:0;list-style:none;margin:0;counter-reset:n}
+#steps li{counter-increment:n;position:relative;padding:2px 0 12px 44px;max-width:68ch}
+#steps li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--go);color:var(--on);font-weight:800;display:grid;place-items:center;line-height:1}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:18px 0 0}.key span{display:flex;align-items:center;gap:7px}
+.key i{width:22px;height:22px;border-radius:50%;flex:none;font:800 13px/22px Overpass,sans-serif;text-align:center}
+.soft{background:var(--soft)}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px 60px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.row small{display:block;font-size:14px}.lap{display:flex;align-items:center;gap:4px;flex:none}
+.lap button{width:44px;border:2px solid var(--go);background:none;border-radius:8px;font-size:22px;font-weight:800;line-height:1}.lap b{width:32px;text-align:center;font-size:20px}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.pre button{border:0;background:var(--go);color:var(--on);border-radius:8px;padding:4px 14px;font-weight:600}
+#sum{font-size:64px;font-weight:800;line-height:1}
+.bar{height:18px;background:var(--hall);border:2px solid var(--go);border-radius:10px;overflow:hidden;margin:10px 0 14px}.bar i{display:block;height:100%;background:var(--go)}
+.f{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}.f label{font-size:15px;font-weight:600}.f input{display:block;width:130px;min-height:44px;font-size:17px;background:var(--bg);border:2px solid var(--go);border-radius:8px;padding:4px 10px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 44px}
+a{color:inherit}.sm{font-size:15px}
+@media(max-width:640px){#maps.one{grid-template-columns:minmax(0,1fr)}}
+@media print{#pick,.pre,.lap button{display:none}figure{break-inside:avoid}}
+</style></head><body>
+<header class="band sun"><div class="in">
+<h1>Children's Hospital walking map</h1>
+<p>Five indoor routes at Arkansas Children's Hospital, Little Rock, including the new lobby, skywalk and Champions Pavilion. Pick one to see it on the floor plans.</p>
+<div id="pick" role="group" aria-label="Routes"></div></div></header>
+<main>
+<section class="band"><div class="in">
+<h2 id="name"></h2><p id="about"></p><div id="stats"></div>
+<div id="maps"></div><div class="key" id="key"></div></div></section>
+<section class="band" id="dir" style="padding-top:0"><div class="in"><h2>Directions</h2><ol id="steps"></ol></div></section>
+<section class="band soft"><div class="in"><h2>Plan today's walk</h2>
+<div class="pre" id="pre"></div>
+<div class="plan"><div id="laps"></div>
+<div><div id="sum"></div><div id="say"></div><div class="bar"><i id="fill"></i></div>
+<div class="f"><label>Step goal<input id="goal" type="number" inputmode="numeric" min="100" step="100"></label><label>Step length (feet)<input id="stride" type="number" inputmode="decimal" min="1" max="4" step="0.1"></label></div>
+<p class="sm" style="margin-top:12px">To find your step length, walk 10 normal steps, measure the distance in feet and divide by 10.</p></div></div></div></section>
+<section class="band"><div class="in"><h2>Before you walk</h2><div class="three">
+<div><h3>Getting in</h3><p>The hospital asks adult visitors for ID and issues a badge to wear the whole time. The badge links you to the patient you are visiting, so if you are not staff, a parent or a visitor, call 501-364-1100 and ask whether walkers are allowed. Clinic visiting hours are 9 a.m. to 9 p.m.</p></div>
+<div><h3>Stairs</h3><p>The hospital's maps mark public stairs in four places. The West and Blue stairs join floors 1 and 2. The Lobby and Champions stairs join floors 1, 2 and 3. No public stairs are marked on floors 4 and 5, or on the patient side of floor 3, so do not count on using them there.</p></div>
+<div><h3>Where not to walk</h3><p>These routes stay out of the patient units on floors 3, 4 and 5 and the Burn Center. Skip the walk if you are sick. Give way to beds, wheelchairs and staff, and stay out of the hatched construction areas.</p></div>
+<div><h3>How good are the numbers?</h3><p>They are estimates. Distances were scaled from the hospital's floor plans against its outline in OpenStreetMap, and each floor of stairs is counted as 24 steps. Check your first lap with a phone or watch.</p></div>
+<div><h3>If a hallway is closed</h3><p>Construction is still going on and routes can change. Follow the posted signs over this map, and ask at the information desk. On your first visit, check that each stair door opens from both sides.</p></div>
+<div><h3>Sources</h3><p>Redrawn from the hospital's floor plans dated November 23, 2026. <a href="https://www.archildrens.org/locations/arkansas-childrens">See the official maps</a>. Building size © OpenStreetMap contributors. This is an unofficial map, not made or approved by Arkansas Children's.</p></div>
+</div></div></section></main>
+<script>
+{
+const $=i=>document.getElementById(i),FT=.92,ST=24;
+const up4=[[133,104],[287,104],[287,151],[328,151],[328,199],[404,199],[404,156],[680,156],[749,225],[749,455],[629,455],[629,368],[446,368],[446,420],[466,432],[466,511],[598,511],[598,727],[464,727],[464,664],[71,664],[71,247],[153,247],[153,182],[133,182]];
+const E={W:['P',161,503],B:['B',447,466],O1:['O',610,247],O2:['O',610,290],G:['G',408,238],S:['S',643,474],Y:['Y',190,410],S2:['S',474,615]};
+const F={
+1:{o:[[[129,119],[255,119],[255,107],[285,107],[285,141],[342,141],[342,125],[391,125],[391,141],[423,141],[423,162],[545,162],[545,109],[601,109],[601,162],[668,175],[742,240],[725,262],[725,440],[765,468],[765,502],[750,525],[690,522],[650,530],[634,555],[634,835],[468,835],[468,665],[68,665],[68,250],[129,250]],[[465,924],[787,924],[787,1110],[465,1110]]],
+ h:[[[755,488],[593,470]],[[593,488],[593,360],[610,290],[597,260],[308,260],[308,230],[155,230],[155,483],[397,483]],[[590,260],[590,185],[670,185]],[[610,262],[665,262]],[[397,260],[397,483]],[[155,387],[397,387]],[[397,422],[593,422]],[[80,500],[155,500]],[[397,498],[455,498]],[[181,483],[181,650]],[[181,605],[257,605],[257,655]],[[620,480],[620,825]],[[655,938],[690,958],[750,955]],[[690,958],[690,1012]]],
+ x:[[[468,467],[607,467],[607,768],[468,768]],[[684,180],[742,240],[725,262],[725,292],[667,285],[667,240]]],e:['W','B','O1','O2','G','S','Y'],s:['w','b','l','c'],
+ t:[['Main Entrance',655,572],['Chick-fil-A',440,205],['Emergency',285,580],['Admissions',495,352,'middle'],['Pharmacy',668,350,'middle'],['Purple Zone',645,760],['Champions Pavilion',480,1090]]},
+2:{o:[[[127,105],[284,105],[284,153],[390,153],[390,166],[545,166],[545,109],[600,109],[600,199],[700,199],[741,258],[741,462],[755,462],[755,530],[660,520],[634,545],[634,834],[468,834],[468,666],[67,666],[67,250],[148,250],[148,185],[127,185]],[[468,921],[792,921],[792,1108],[468,1108]]],
+ h:[[[80,505],[418,505],[495,490]],[[240,125],[240,200]],[[240,185],[303,185]],[[303,160],[303,495]],[[303,261],[431,261]],[[431,391],[431,231],[588,231],[588,285]],[[431,391],[150,391],[138,421],[150,438],[150,495]],[[150,438],[205,438]],[[393,391],[423,421],[423,495]],[[730,458],[640,470],[620,495],[618,826]],[[657,934],[733,934]],[[700,934],[700,995]]],
+ x:[[[500,478],[607,478],[607,690],[470,690],[470,515],[500,515]],[[621,199],[700,199],[706,232],[706,250],[640,250],[621,262]]],e:['W','B','O1','O2','G','S','Y','S2'],s:['w','b','l','c'],
+ t:[["West Entrance",72,588],['Clinics',235,630],['Cafeteria',318,142],['Chapel',290,275,'end'],['Burn Center',447,208],['Surgery',668,425,'middle'],['Purple Zone',645,760],['Champions Pavilion',480,1090]]},
+3:{o:[[[130,106],[284,106],[284,152],[325,152],[325,200],[401,200],[401,157],[676,157],[744,223],[744,446],[627,446],[627,367],[444,367],[444,420],[465,435],[465,509],[597,509],[597,728],[462,728],[462,667],[70,667],[70,249],[150,249],[150,185],[130,185]],[[604,446],[744,446],[760,462],[760,533],[663,515],[642,540],[642,880],[665,922],[604,922]],[[468,920],[793,920],[793,1108],[468,1108]]],
+ h:[[[311,190],[311,259],[615,259]],[[438,185],[592,185],[592,340],[438,340],[438,185]],[[438,340],[438,430],[448,470],[447,505],[430,530],[250,530],[185,524],[160,508],[92,517],[92,642],[452,642],[452,584],[92,584]],[[330,530],[330,584]],[[600,243],[640,243],[640,172]],[[655,478],[631,490],[624,560],[624,885],[640,918],[680,936],[785,936]],[[712,936],[712,968]]],
+ g:[[235,418],[430,418],[430,508],[172,508],[172,476],[235,476]],e:['W','B','O1','O2','G','S','S2'],s:['l','c'],
+ t:[['Skywalk',650,720],['Roof garden',330,466,'middle'],['Patient units',515,308,'middle'],['NICU',82,480],['PICU',668,320],['Infant unit',270,622,'middle'],['Dialysis',298,225,'end'],['Champions Pavilion',480,1090]]},
+4:{o:[up4],h:[[[155,222],[349,222],[349,257],[597,257]],[[441,183],[597,183],[597,338],[441,338],[441,183]],[[441,338],[441,430],[452,470],[452,517],[155,517]],[[337,517],[337,583]],[[155,430],[155,497],[105,501],[105,642],[452,642],[452,583],[105,583]]],e:['W','B','O1','O2','G','S2'],s:[],t:[['Patient units',519,308,'middle'],['Heart ICU',85,400],['Cancer unit',270,622,'middle']]},
+5:{ghost:up4,o:[[[393,159],[625,159],[625,379],[393,379]]],h:[[[427,184],[584,184],[584,337],[427,337],[427,184]],[[405,259],[605,259]]],e:['O1','O2','G'],s:[],t:[['Patient units',505,310,'middle'],['No public access marked',90,560]]}};
+const S={w:[121,505],b:[418,505],l:[684,478],c:[716,955]};
+const lobby=[[684,478],[593,470]],sky=[[684,478],[631,490],[624,560],[624,885],[640,918],[680,936],[716,955]];
+const R=[
+{n:'West stair loop',a:'Short and close to the West Entrance. The best one for repeating.',u:1,d:1,f:{1:[[S.b,[397,483],[155,483],S.w]],2:[[S.w,S.b]]},m:1,
+ p:[[2,1,95,535],[2,2,370,535],[1,3,300,483],[1,4,121,460]],
+ q:['Start on floor 2 at the West Entrance. Walk east along the wide clinic hall, past the registration desk.','At the Blue elevators, take the Blue stairs down to floor 1.','Walk west down the long hall to the Pink elevators.','Take the West stairs up to floor 2, which brings you back to the start.']},
+{n:'First floor loop',a:'The longest flat loop. No stairs.',u:0,d:0,f:{1:[[...lobby,[593,360],[610,290],[597,260],[308,260],[308,230],[155,230],[155,483],[397,483],[397,422],[593,422],[593,470]]]},m:1,extra:[...lobby],
+ p:[[1,1,725,486],[1,2,597,345],[1,3,500,260],[1,4,155,300],[1,5,300,483],[1,6,495,422]],
+ q:['Start in the Main Entrance lobby. Head in to the main hall and turn right.','Walk north past Admissions and the lab check-in to the Orange elevators, then turn left.','Go west past the rehab check-in and the Green elevators. The hall jogs right, then left, and ends at a locked tunnel door.','Turn left and walk south past the Eye Clinic to the Pink elevators.','Turn left and walk east to the Blue elevators.','Turn left, then take the first right. At the main hall turn right, then left into the lobby.']},
+{n:'Second floor loop',a:'Flat, and passes the cafeteria hall, chapel and clinics.',u:0,d:0,f:{2:[[S.b,[423,481],[423,421],[393,391],[431,391],[431,261],[303,261],[303,391],[150,391],[138,421],[150,438],[150,505],S.b]]},m:1,
+ p:[[2,1,423,455],[2,2,431,325],[2,3,365,261],[2,4,225,391],[2,5,235,505]],
+ q:['Start at the Blue elevators on floor 2 and walk north.','Turn right, then left, and walk up to the Green elevators.','Turn left. At the cafeteria hall turn left again and walk south. Turn right at the hall to go in for food or water.','Take the next right and walk west to the Cardiology waiting area.','Follow the hall left into the wide clinic hall, turn left and walk east to the Blue elevators.']},
+{n:'Skywalk stair climb',a:'The most stairs, through the newest part of the hospital: the lobby, the skywalk and Champions Pavilion.',u:4,d:4,f:{1:[],2:[],3:[sky]},m:2,
+ p:[[1,1,725,515],[3,2,624,650],[1,3,755,985],[3,4,624,800]],
+ q:['Start in the Main Entrance lobby. Take the Lobby stairs from floor 1 up to floor 3.','Cross the skywalk south to Champions Pavilion.','Take the Champions stairs down to floor 1, turn around and climb back to floor 3.','Cross the skywalk again and take the Lobby stairs down to floor 1.']},
+{n:'Grand tour',a:'One big loop through all of the walking areas, using all four stairs.',u:5,d:5,
+ f:{1:[[...lobby,[593,422],[397,422],[397,483],S.b],[S.w,[155,483],[155,230],[308,230],[308,260],[597,260],[610,290],[593,360],[593,470],S.l]],2:[[S.b,[423,481],[423,421],[393,391],[431,391],[431,261],[303,261],[303,391],[150,391],[138,421],[150,438],[150,505],S.w]],3:[sky]},m:{1:1,2:1,3:2},
+ p:[[1,1,495,422],[2,2,431,325],[2,3,225,391],[1,4,155,330],[1,5,500,260],[3,6,624,650],[1,7,755,985],[3,8,624,800]],
+ q:['Start in the Main Entrance lobby. Turn right at the main hall, take the first left, then turn left again to the Blue elevators. Take the Blue stairs up to floor 2.','Walk north, turn right, then left to the Green elevators. Turn left, then left again at the cafeteria hall.','Take the next right to Cardiology and follow the hall left to the clinic hall. Turn right and take the West stairs down to floor 1.','From the Pink elevators walk north to the end of the hall, then turn right.','Follow the hall east to the Orange elevators, turn right, and return to the lobby. Take the Lobby stairs up to floor 3.','Cross the skywalk to Champions Pavilion.','Take the Champions stairs down to floor 1, then climb back to floor 3.','Cross the skywalk back and take the Lobby stairs down to floor 1.']}];
+const len=l=>l.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-l[i][0],p[1]-l[i][1]),0);
+R.forEach(r=>{r.ft=0;for(const k in r.f)r.ft+=r.f[k].reduce((s,l)=>s+len(l),0)*(r.m[k]||r.m)*FT;if(r.extra)r.ft+=len(r.extra)*FT});
+let st={sel:4,laps:[0,0,0,0,1],goal:3000,stride:2.5};
+try{Object.assign(st,JSON.parse(localStorage.walkmap||'{}'))}catch(e){}
+const sr=()=>st.stride>=1&&st.stride<=4?st.stride:2.5;
+const steps=r=>Math.round((r.ft/sr()+(r.u+r.d)*ST)/10)*10,N=n=>n.toLocaleString('en-US');
+const C={P:['#ff8fc7','Pink'],B:['#3f8cff','Blue'],O:['#ff8a2b','Orange'],G:['#35b45a','Green'],S:['#b9bcc4','Silver'],Y:['#ffd900','Yellow']};
+const pts=a=>a.map(p=>p.join()).join(' ');
+const stair=([x,y])=>`<g transform="translate(${x-21} ${y-21})"><rect width="42" height="42" rx="7" fill="var(--ink)"/><path d="M8 33h7v-8h8v-8h8V9h4" fill="none" stroke="var(--bg)" stroke-width="4"/></g>`;
+const plan=(k,rs,h)=>{const f=F[k];return `<figure><figcaption>Floor ${k}</figcaption><svg viewBox="55 95 785 ${h}" role="img" aria-label="Floor ${k} plan"><defs><pattern id="h${k}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="var(--slab)"/><rect width="6" height="14" fill="var(--shut)"/></pattern></defs>`
++(f.ghost?`<polygon points="${pts(f.ghost)}" fill="none" stroke="var(--slab)" stroke-width="4"/>`:'')
++f.o.map(p=>`<polygon points="${pts(p)}" fill="var(--slab)"/>`).join('')
++(f.g?`<polygon points="${pts(f.g)}" fill="var(--leaf)"/>`:'')
++f.h.map(p=>`<polyline points="${pts(p)}" fill="none" stroke="var(--hall)" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>`).join('')
++(f.x||[]).map(p=>`<polygon points="${pts(p)}" fill="url(#h${k})"/>`).join('')
++(k<3?`<rect x="478" y="590" width="118" height="40" rx="6" fill="var(--bg)"/><text x="537" y="619" text-anchor="middle">Closed</text>`:'')
++rs.map(r=>(r.f[k]||[]).map(p=>`<polyline points="${pts(p)}" fill="none" stroke="var(--go)" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>`).join('')).join('')
++f.e.map(i=>{const[c,x,y]=E[i];return `<circle cx="${x}" cy="${y}" r="15" fill="${C[c][0]}" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y+7}" text-anchor="middle" style="font-size:20px;font-weight:800;fill:#1a0f2e">${c}</text>`}).join('')
++f.s.map(i=>stair(S[i])).join('')
++f.t.filter(t=>t[2]<95+h).map(t=>`<text x="${t[1]}" y="${t[2]}" text-anchor="${t[3]||'start'}">${t[0]}</text>`).join('')
++(rs.length==1?rs[0].p.filter(p=>p[0]==k).map(p=>`<circle cx="${p[2]}" cy="${p[3]}" r="21" fill="var(--go)" stroke="var(--bg)" stroke-width="4"/><text x="${p[2]}" y="${p[3]+10}" text-anchor="middle" style="font-weight:800;fill:var(--on)">${p[1]}</text>`).join(''):'')+'</svg></figure>'};
+const cell=(b,t)=>`<div><b>${b}</b>${t}</div>`;
+const draw=()=>{
+ $('pick').innerHTML=R.map((r,i)=>`<button data-i="${i}" aria-pressed="${st.sel==i}">${r.n}</button>`).join('')+`<button data-i="-1" aria-pressed="${st.sel<0}">All five floors</button>`;
+ const r=R[st.sel],all=!r;
+ $('name').textContent=all?'The whole hospital':r.n;
+ $('about').textContent=all?'The public halls on the current plans, with all five routes in violet. Floors 4 and 5 are patient units reached by elevator, so no route goes there.':r.a;
+ $('stats').innerHTML=all?'':cell('About '+N(steps(r)),'steps a lap')+cell((r.ft/5280).toFixed(2)+' mi','walking')+cell(r.u+' up, '+r.d+' down','floors of stairs')+cell('About '+Math.max(1,Math.round(steps(r)/100))+' min','at 100 steps a minute');
+ const ks=all?[1,2,3,4,5]:Object.keys(r.f).map(Number).filter(k=>r.f[k].length||r.p.some(p=>p[0]==k)),south=all||r.u>1;
+ $('maps').className=ks.length==1?'one':'';
+ $('maps').innerHTML=ks.map(k=>plan(k,all?R:[r],south&&k<4?1025:755)).join('');
+ $('key').innerHTML='<span>North is up</span><span><svg viewBox="0 0 42 42" style="width:24px">'+stair([21,21])+'</svg>Stairs</span>'+Object.entries(C).map(([k,c])=>`<span><i style="background:${c[0]};color:#1a0f2e">${k}</i>${c[1]} elevator</span>`).join('');
+ $('dir').hidden=all;$('steps').innerHTML=all?'':r.q.map(q=>`<li>${q}</li>`).join('');sum()};
+const pre=[['Easy',[2,1,0,0,0]],['Medium',[1,0,0,0,1]],['Big day',[2,1,1,1,2]]];
+const tot=l=>R.reduce((s,r,i)=>s+steps(r)*l[i],0);
+const sum=()=>{
+ $('pre').innerHTML=pre.map((p,i)=>`<button data-p="${i}">${p[0]}, about ${N(tot(p[1]))} steps</button>`).join('')+'<button data-p="-1">Clear</button>';
+ $('laps').innerHTML=R.map((r,i)=>`<div class="row"><div><b>${r.n}</b><small>${N(steps(r))} steps a lap</small></div><div class="lap"><button data-l="${i}" data-d="-1" aria-label="One less lap of ${r.n}">−</button><b>${st.laps[i]}</b><button data-l="${i}" data-d="1" aria-label="One more lap of ${r.n}">+</button></div></div>`).join('');
+ const t=tot(st.laps),mi=R.reduce((s,r,i)=>s+r.ft*st.laps[i],0)/5280,u=R.reduce((s,r,i)=>s+r.u*st.laps[i],0);
+ $('sum').textContent=N(t);const g=st.goal>0?st.goal:3000;
+ $('say').textContent=`steps, ${mi.toFixed(1)} miles, ${u} floors climbed, about ${Math.round(t/100)} minutes. `+(t>=g?'You reach your goal.':`${N(g-t)} more to reach your goal.`);
+ $('fill').style.width=Math.min(100,t/g*100)+'%';
+ try{localStorage.walkmap=JSON.stringify(st)}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let q;
+ if(d.i!=null){st.sel=+d.i;draw();q=`[data-i="${d.i}"]`}
+ else if(d.p!=null){st.laps=d.p<0?[0,0,0,0,0]:[...pre[d.p][1]];sum();q=`[data-p="${d.p}"]`}
+ else if(d.l!=null){st.laps[d.l]=Math.max(0,Math.min(99,st.laps[d.l]+ +d.d));sum();q=`[data-l="${d.l}"][data-d="${d.d}"]`}
+ if(q)document.querySelector(q).focus({preventScroll:true})});
+$('goal').oninput=e=>{st.goal=+e.target.value;sum()};$('stride').oninput=e=>{st.stride=+e.target.value;draw()};
+const boot=s=>{if(s&&s.laps)st=s;$('goal').value=st.goal;$('stride').value=st.stride;draw()};
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>st);
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script></body></html>
